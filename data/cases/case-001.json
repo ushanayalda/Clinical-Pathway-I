@@ -1,0 +1,351 @@
+{
+  "case_id": "case-001",
+  "condition_number": "001",
+  "learner_title": "Chest discomfort after lunch",
+  "internal_title": "Chest discomfort after lunch in a 58-year-old man",
+  "station_type": "Patient consultation",
+  "phase": "Emergency stations",
+  "pattern": "Chest pain",
+  "status": {
+    "case_status": "prototype_data",
+    "clinical_status": "hold",
+    "website_status": "ready_for_prototype",
+    "release_status": "not_locked"
+  },
+  "station": {
+    "title": "Chest discomfort after lunch",
+    "display_condition_number": "Station 001",
+    "candidate_information_and_tasks": {
+      "heading": "CANDIDATE INFORMATION AND TASKS",
+      "body": [
+        "You are working in a general practice clinic.",
+        "Your next patient is David Nguyen, aged 58 years.",
+        "He has come in because of chest discomfort that started after lunch."
+      ],
+      "tasks_heading": "YOUR TASKS ARE TO:",
+      "tasks": [
+        "Take a concise, relevant and focused history.",
+        "Ask the examiner for any examination findings or observations you require.",
+        "Explain your likely concerns to the patient.",
+        "Discuss your management plan."
+      ]
+    },
+    "reading_time": {
+      "enabled": true,
+      "duration_seconds": 120,
+      "visible_prompt": [
+        "Read the task.",
+        "Plan your first questions.",
+        "Start when ready."
+      ]
+    },
+    "patient_opening": {
+      "speaker": "David",
+      "line": "Doctor, I think it is just indigestion, but my chest feels really tight."
+    },
+    "interaction_model": {
+      "type": "self-run simulation",
+      "instruction": "Speak aloud first. Then open the panel that matches what you asked.",
+      "no_voice_scoring": true,
+      "no_typing_required": true,
+      "no_automatic_marking": true
+    },
+    "reveal_panels": [
+      {
+        "panel_id": "pain_story",
+        "label": "Pain story",
+        "unlock": "available_during_history",
+        "content": [
+          "It started about 45 minutes ago.",
+          "It started while I was carrying boxes at work.",
+          "It is in the centre of my chest.",
+          "It feels heavy and tight.",
+          "It is 8 out of 10.",
+          "It goes to my left arm and jaw.",
+          "It is not settling."
+        ]
+      },
+      {
+        "panel_id": "associated_symptoms",
+        "label": "Associated symptoms",
+        "unlock": "available_during_history",
+        "content": [
+          "I feel sweaty.",
+          "I feel nauseated.",
+          "I feel short of breath.",
+          "I feel scared because it is not going away.",
+          "I have not collapsed.",
+          "I have not vomited."
+        ]
+      },
+      {
+        "panel_id": "risk_factors",
+        "label": "Risk factors",
+        "unlock": "available_during_history",
+        "content": [
+          "I smoke.",
+          "I have high blood pressure.",
+          "I have high cholesterol.",
+          "My father had a heart attack in his 50s.",
+          "I do not have known diabetes."
+        ]
+      },
+      {
+        "panel_id": "past_history_medicines",
+        "label": "Past history and medicines",
+        "unlock": "available_during_history",
+        "content": [
+          "I have high blood pressure.",
+          "I have high cholesterol.",
+          "I take my blood pressure tablets inconsistently.",
+          "I have never had a heart attack before.",
+          "I do not have a known aspirin allergy.",
+          "I am not taking blood thinners."
+        ]
+      },
+      {
+        "panel_id": "danger_checks",
+        "label": "Other danger checks",
+        "unlock": "available_during_history",
+        "content": [
+          "No tearing pain through to the back.",
+          "No one-sided weakness.",
+          "No calf swelling.",
+          "No recent surgery.",
+          "No recent long flight.",
+          "No fever.",
+          "No productive cough."
+        ]
+      },
+      {
+        "panel_id": "observations",
+        "label": "Observations and examination",
+        "unlock": "when_examiner_findings_requested",
+        "content": [
+          "David looks pale and sweaty.",
+          "Pulse: 104/min.",
+          "Blood pressure: 155/92 mmHg.",
+          "Respiratory rate: 22/min.",
+          "Oxygen saturation: 95% on room air.",
+          "Temperature: 36.8°C.",
+          "Heart sounds are normal.",
+          "Chest is clear.",
+          "No calf swelling.",
+          "No focal neurological signs."
+        ]
+      },
+      {
+        "panel_id": "ideas_concerns",
+        "label": "Ideas and concerns",
+        "unlock": "available_during_history",
+        "content": [
+          "I thought it was indigestion.",
+          "I am worried because it is not settling.",
+          "I have a work meeting later."
+        ]
+      },
+      {
+        "panel_id": "response_to_plan",
+        "label": "Response to your plan",
+        "unlock": "only_after_learner_discusses_plan",
+        "content": [
+          "An ambulance?",
+          "Can I just drive myself?",
+          "Is it really that serious?"
+        ]
+      }
+    ],
+    "plan_gate": {
+      "button_label": "I have discussed my plan.",
+      "unlocks_panel_id": "response_to_plan"
+    },
+    "examiner_responses": {
+      "ecg": "An ECG may be arranged if available, but it must not delay ambulance transfer.",
+      "troponin_or_clinic_bloods": "Blood tests are not available quickly enough to make this safe in the clinic.",
+      "if_candidate_delays": "David asks: Doctor, can I just wait here for a bit and see if it settles?",
+      "if_candidate_says_hospital_but_not_ambulance": "David asks: Can I drive myself there?"
+    },
+    "finish_rule": {
+      "button_label": "Finish station",
+      "on_click": [
+        "lock_station_attempt",
+        "open_review"
+      ],
+      "allow_back_before_finish": true,
+      "allow_back_after_finish": false
+    }
+  },
+  "review": {
+    "unlock": "after_finish_station",
+    "home_prompt": "Review your station",
+    "sections": [
+      {
+        "section_id": "self_check",
+        "title": "Self-check",
+        "content": {
+          "history_questions": [
+            "Did I ask about onset and trigger?",
+            "Did I ask about site and character?",
+            "Did I ask about severity?",
+            "Did I ask about radiation?",
+            "Did I ask about sweating, nausea and breathlessness?",
+            "Did I ask about cardiac risk factors?"
+          ],
+          "management_questions": [
+            "Did I treat this as possibly serious chest pain?",
+            "Did I arrange ambulance transfer?",
+            "Did I clearly tell David not to drive?",
+            "Did I avoid reassuring him as indigestion?",
+            "Did I avoid waiting for clinic tests?",
+            "Did I explain the concern clearly?"
+          ]
+        }
+      },
+      {
+        "section_id": "result_mirror",
+        "title": "Result mirror",
+        "content": {
+          "likely_safe": [
+            "Ambulance transfer arranged.",
+            "No private driving.",
+            "No clinic-test delay.",
+            "Clear explanation."
+          ],
+          "borderline": [
+            "Heart risk recognised, but transfer or explanation was delayed."
+          ],
+          "likely_unsafe": [
+            "Reassured as indigestion.",
+            "Sent home.",
+            "Allowed driving.",
+            "Waited for tests.",
+            "Did not arrange ambulance transfer."
+          ]
+        }
+      },
+      {
+        "section_id": "what_changed",
+        "title": "What changed",
+        "content": [
+          "At first, David called it indigestion.",
+          "Then the story changed.",
+          "Heavy central chest pressure.",
+          "Started with exertion.",
+          "Radiation to arm and jaw.",
+          "Sweating.",
+          "Nausea.",
+          "Shortness of breath.",
+          "Risk factors.",
+          "That pattern is not safe for clinic observation.",
+          "The safest next step is ambulance transfer."
+        ]
+      },
+      {
+        "section_id": "safe_version",
+        "title": "Safe version",
+        "content": {
+          "short_station_version": [
+            "David, I understand why you thought this might be indigestion.",
+            "But your symptoms could also be coming from your heart.",
+            "The tight central chest pain, sweating, nausea, breathlessness, and pain going to your arm and jaw make this unsafe to manage here.",
+            "I am arranging an ambulance now.",
+            "Please do not drive yourself.",
+            "While we wait, I want you to rest. I will keep checking you and prepare a handover for the ambulance team."
+          ],
+          "rescue_version": [
+            "David, I first considered indigestion because it started after lunch.",
+            "But after hearing more, I am more concerned.",
+            "This pattern could be heart-related.",
+            "We should not wait here to prove it.",
+            "I am arranging an ambulance now, and I do not want you to drive yourself."
+          ]
+        }
+      },
+      {
+        "section_id": "thinking_traps",
+        "title": "Thinking traps",
+        "content": [
+          {
+            "trap": "Patient says indigestion.",
+            "safer_move": "Do not accept the first label."
+          },
+          {
+            "trap": "Pain started after lunch.",
+            "safer_move": "Food timing does not exclude heart risk."
+          },
+          {
+            "trap": "Wanting proof first.",
+            "safer_move": "Act when the risk is high enough."
+          },
+          {
+            "trap": "Ambulance feels dramatic.",
+            "safer_move": "Explain that sudden change is possible."
+          },
+          {
+            "trap": "Patient wants to drive.",
+            "safer_move": "Hold the safety boundary."
+          }
+        ]
+      },
+      {
+        "section_id": "what_if_paths",
+        "title": "What-if paths",
+        "content": [
+          {
+            "path": "What if I treated it as reflux?",
+            "consequence": "Unsafe. A heart cause may be missed."
+          },
+          {
+            "path": "What if I waited for clinic blood tests?",
+            "consequence": "Unsafe delay."
+          },
+          {
+            "path": "What if I let him drive?",
+            "consequence": "Unsafe transport."
+          },
+          {
+            "path": "What if ECG was normal?",
+            "consequence": "Still unsafe if symptoms remain concerning."
+          },
+          {
+            "path": "What if he refused ambulance?",
+            "consequence": "Explain risk clearly, assess understanding, involve urgent support, document carefully, and continue advising emergency transfer."
+          }
+        ]
+      },
+      {
+        "section_id": "try_again",
+        "title": "Try again",
+        "content": [
+          "Retry blind",
+          "Retry with light prompts",
+          "Practise ambulance explanation",
+          "Practise no-driving explanation",
+          "Practise reflux-to-heart-risk rescue",
+          "Move to next station"
+        ]
+      }
+    ]
+  },
+  "journey": {
+    "initial_state": {
+      "attempt_started": false,
+      "attempt_finished": false,
+      "review_opened": false,
+      "self_check_completed": false,
+      "confidence_before": null,
+      "confidence_after": null,
+      "retry_needed": null,
+      "last_position": "station",
+      "suggested_next_station": null
+    },
+    "available_status_labels": [
+      "Not started",
+      "In progress",
+      "Station finished",
+      "Review opened",
+      "Retry planned",
+      "Reviewed"
+    ]
+  }
+}
