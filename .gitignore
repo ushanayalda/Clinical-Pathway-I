@@ -1,0 +1,5 @@
+tmp/
+isolated-rebuild/
+authority-packs/*.previous-*/
+authority-packs/clinical-pathway-codex-authority-pack-v2.1/
+4c7762beb3b59345ec6e14b84f435a31ffbce7fe

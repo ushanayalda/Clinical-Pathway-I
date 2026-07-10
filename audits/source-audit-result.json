@@ -1,0 +1,34 @@
+{
+  "generated_at": "2026-07-10T01:25:27.180Z",
+  "passed": true,
+  "checks": [
+    {
+      "name": "Canonical Case 001 path is used",
+      "status": "PASS"
+    },
+    {
+      "name": "Case content is not hard-coded into app",
+      "status": "PASS"
+    },
+    {
+      "name": "Required station gates and labels exist",
+      "status": "PASS"
+    },
+    {
+      "name": "Addendum practice modes are represented",
+      "status": "PASS"
+    },
+    {
+      "name": "Missing mastery fields remain absent and documented as HOLD",
+      "status": "PASS"
+    },
+    {
+      "name": "Forbidden learner-facing words are absent from UI source",
+      "status": "PASS"
+    },
+    {
+      "name": "Authority addendum and gap reports exist",
+      "status": "PASS"
+    }
+  ]
+}

@@ -1,22 +1,30 @@
 # Clinical Pathway
 
-Static prototype for the Case 001 Clinical Pathway station.
+Static Case 001 prototype for Clinical Pathway.
 
-## Run locally
+This build follows Authority Pack v2 TRACEABILITY_FIXED plus the Candidate Purpose Alignment Addendum.
 
-Serve the repository root with any static file server, then open the local URL.
+## Run Locally
+
+Serve the repository root with a static server:
 
 ```powershell
 python -m http.server 4173 --bind 127.0.0.1
 ```
 
-Open `http://127.0.0.1:4173/`.
+Open:
 
-## Prototype scope
+`http://127.0.0.1:4173/`
 
-- One reusable station engine.
-- Case 001 loaded from `data/cases/case-001.json`.
+## Scope
+
+- One reusable static station engine.
+- Case 001 loads from `data/cases/case-001.json`.
 - Home, Library, Station, Review, and Journey rooms.
-- Journey state stored in `localStorage`.
+- Library shows Phase -> Pattern -> Station and a practice purpose selector.
+- `Run blind` is enabled from approved canonical content.
+- `Learn the road` and `Practise with Hints` remain HOLD because required mastery content is missing from the canonical case file.
+- Journey uses localStorage practice evidence only.
+- No accounts, login, analytics, voice recognition, voice scoring, required typing, automatic clinical scoring, badges, XP, streaks, rewards, or gamification.
 
-Clinical release status remains HOLD.
+Clinical release remains HOLD.

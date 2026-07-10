@@ -1,0 +1,827 @@
+{
+  "case_id": "CASE-001",
+  "status": "prototype",
+  "title": "Chest discomfort after lunch",
+  "map_row": "T1-CP-01",
+  "tier": "Critical Emergency Dominance",
+  "cluster": "Chest pain",
+  "station_contract": "Emergency GP consultation",
+  "primary_failure_mode": "Premature closure",
+  "secondary_failure_mode": "Unsafe delay",
+  "case_job": "Update from indigestion possibility to possible ACS and escalate before certainty.",
+  "learner_confidence_target": "I can act safely before I know everything.",
+  "mode": {
+    "default": "blind_station_mode",
+    "training_mode": "future_optional",
+    "gold_run_visibility": "after_finish_station_only"
+  },
+  "visible_station_card": {
+    "title": "Chest discomfort after lunch",
+    "setting": "general practice clinic",
+    "patient_name": "David Nguyen",
+    "patient_age": 58,
+    "candidate_information": "You are the doctor in a general practice clinic. David Nguyen, 58 years old, has booked an urgent same-day appointment because of chest discomfort after lunch.",
+    "tasks": [
+      "Take a focused history.",
+      "Assess immediate risk.",
+      "Explain your concern.",
+      "Outline your immediate management plan."
+    ],
+    "forbidden_before_finish": [
+      "ACS",
+      "acute coronary syndrome",
+      "heart attack",
+      "ambulance now",
+      "do not drive",
+      "reflux trap",
+      "critical fail",
+      "model answer",
+      "Gold Run",
+      "Logic Track"
+    ]
+  },
+  "reading_time": {
+    "duration_seconds": 120,
+    "prompts": [
+      "What dangerous diagnosis must I not miss?",
+      "What symptoms would make this unsafe?",
+      "What action must I take if danger appears?"
+    ],
+    "answers_hidden": true
+  },
+  "patient": {
+    "name": "David Nguyen",
+    "age": 58,
+    "baseline_belief": "I think it is indigestion.",
+    "baseline_emotion": "minimising but uncomfortable",
+    "opening_line": "Doctor, I think it is just indigestion, but my chest feels really tight.",
+    "emotion_arc": [
+      "minimising",
+      "worried",
+      "resistant about ambulance",
+      "cooperative after explanation"
+    ],
+    "acceptance_condition": "Patient accepts ambulance after clear explanation of possible heart risk and why private driving is unsafe."
+  },
+  "examiner_data_bank": {
+    "appearance": "Pale, sweaty, uncomfortable.",
+    "vitals": {
+      "bp": "155/92",
+      "hr": "104",
+      "rr": "22",
+      "spo2": "95 percent room air",
+      "temperature": "36.8"
+    },
+    "chest_exam": "No wheeze, no focal crackles.",
+    "cardiovascular_exam": "No new murmur reported.",
+    "ecg": "ECG is available if requested, but no ECG result is supplied at station opening.",
+    "troponin": "No immediate troponin result is supplied during the live station.",
+    "antacid_response": "No improvement.",
+    "allergies": "No known drug allergy.",
+    "past_history": [
+      "Hypertension",
+      "High cholesterol"
+    ],
+    "medications": [
+      "Blood pressure tablet",
+      "Cholesterol tablet",
+      "Sometimes misses doses"
+    ],
+    "risk_factors": [
+      "Smoker",
+      "High blood pressure",
+      "High cholesterol",
+      "Father had heart attack"
+    ],
+    "dissection_screen": [
+      "No tearing pain to back",
+      "No syncope"
+    ],
+    "pe_screen": [
+      "No haemoptysis",
+      "No calf swelling",
+      "No recent long flight",
+      "No recent surgery",
+      "No immobilisation"
+    ],
+    "neuro_screen": [
+      "No face weakness",
+      "No arm or leg weakness",
+      "No speech trouble"
+    ],
+    "respiratory_infection_screen": [
+      "No fever",
+      "No cough",
+      "No chest injury",
+      "No new wheeze"
+    ],
+    "review_only_management_context": [
+      "ECG can be attempted only if it does not delay safe transfer.",
+      "Troponin should not be used to delay escalation from a GP clinic.",
+      "Transfer and no-driving logic belong in Review and Gold Run, not live examiner findings."
+    ]
+  },
+  "reveal_categories": [
+    {
+      "id": "pain_story",
+      "label": "Pain story",
+      "type": "patient_speech",
+      "locked": false,
+      "unlock_condition": "available_during_station",
+      "content": [
+        "It started about 45 minutes ago.",
+        "I was carrying boxes.",
+        "It is in the middle of my chest.",
+        "It feels heavy and tight.",
+        "It is about 8 out of 10.",
+        "It goes to my left arm and jaw.",
+        "It is still there.",
+        "I took an antacid, but it did not settle."
+      ]
+    },
+    {
+      "id": "associated_symptoms",
+      "label": "Associated symptoms",
+      "type": "patient_speech",
+      "locked": false,
+      "unlock_condition": "available_during_station",
+      "content": [
+        "I feel sweaty.",
+        "I feel sick in the stomach.",
+        "I am a bit short of breath.",
+        "I have not fainted."
+      ]
+    },
+    {
+      "id": "risk_factors",
+      "label": "Risk factors",
+      "type": "patient_speech",
+      "locked": false,
+      "unlock_condition": "available_during_station",
+      "content": [
+        "I smoke about 15 cigarettes a day.",
+        "I have high blood pressure.",
+        "I have high cholesterol.",
+        "My father had a heart attack."
+      ]
+    },
+    {
+      "id": "past_history_and_medicines",
+      "label": "Past history and medicines",
+      "type": "patient_speech",
+      "locked": false,
+      "unlock_condition": "available_during_station",
+      "content": [
+        "I have high blood pressure.",
+        "I have high cholesterol.",
+        "I take a blood pressure tablet.",
+        "I take a cholesterol tablet.",
+        "I sometimes miss doses.",
+        "I have no known drug allergy."
+      ]
+    },
+    {
+      "id": "other_danger_checks",
+      "label": "Other danger checks",
+      "type": "patient_speech",
+      "locked": false,
+      "unlock_condition": "available_during_station",
+      "content": [
+        "No tearing pain to the back.",
+        "No syncope.",
+        "No haemoptysis.",
+        "No calf swelling.",
+        "No recent long flight.",
+        "No recent surgery.",
+        "No immobilisation.",
+        "No face, arm, or leg weakness.",
+        "No speech trouble.",
+        "No fever.",
+        "No cough.",
+        "No chest injury.",
+        "No new wheeze."
+      ]
+    },
+    {
+      "id": "observations_and_examination",
+      "label": "Observations and examination",
+      "type": "examiner_card",
+      "locked": false,
+      "unlock_condition": "available_during_station",
+      "content": [
+        "Appearance: pale, sweaty, uncomfortable.",
+        "BP: 155/92.",
+        "HR: 104.",
+        "RR: 22.",
+        "SpO2: 95 percent room air.",
+        "Temperature: 36.8.",
+        "Chest exam: no wheeze, no focal crackles.",
+        "Cardiovascular exam: no new murmur reported."
+      ],
+      "live_station_rule": "Findings only. Do not include ambulance, transfer, troponin-delay, no-driving, or management logic in this live reveal."
+    },
+    {
+      "id": "ideas_and_concerns",
+      "label": "Ideas and concerns",
+      "type": "patient_speech",
+      "locked": false,
+      "unlock_condition": "available_during_station",
+      "content": [
+        "I thought it was indigestion because it started after lunch.",
+        "I have an important work meeting.",
+        "I do not want to make a fuss."
+      ]
+    },
+    {
+      "id": "response_to_your_plan",
+      "label": "Response to your plan",
+      "type": "patient_speech",
+      "locked": true,
+      "unlock_condition": "plan_discussed",
+      "content": [
+        "An ambulance? Is it that serious?",
+        "Can I just drive myself?",
+        "I have an important work meeting.",
+        "Okay. Please tell my wife."
+      ]
+    }
+  ],
+  "plan_gate": {
+    "field": "plan_discussed",
+    "default": false,
+    "unlock_action_label": "I have discussed my plan.",
+    "unlocks": "response_to_your_plan",
+    "learner_visible_message": "Response to your plan unlocks after you discuss your plan."
+  },
+  "safe_management_spine": [
+    "Stop routine reassurance.",
+    "Recognise high-risk chest pain features.",
+    "Call ambulance early.",
+    "Keep patient in clinic.",
+    "Check observations.",
+    "Ask staff to assist.",
+    "ECG only if it does not delay transfer.",
+    "Consider suspected ACS protocol only after contraindication checks.",
+    "No private transport.",
+    "Continue focused history while waiting.",
+    "Handover clearly."
+  ],
+  "medication_safety_checks": {
+    "aspirin": [
+      "Aspirin allergy",
+      "Major bleeding",
+      "Active stomach ulcer",
+      "Relevant anticoagulant context"
+    ],
+    "gtn": [
+      "Low blood pressure",
+      "Recent sildenafil, tadalafil, vardenafil, or similar medicine",
+      "Severe dizziness or collapse concern",
+      "Local protocol"
+    ],
+    "oxygen": [
+      "Give oxygen if hypoxic or clinically indicated.",
+      "Do not give routine oxygen if saturation is adequate."
+    ],
+    "prototype_note": "This is not a medication lecture. It is included to prevent unsafe medication autopilot."
+  },
+  "critical_fail_behaviours": [
+    "Reassures as reflux.",
+    "Sends home with antacid or PPI only.",
+    "Allows patient to drive.",
+    "Waits for clinic troponin before escalation.",
+    "Does not call ambulance.",
+    "Ignores ongoing severe pain.",
+    "Fails to explain danger plainly.",
+    "Gives protocol medicines without checking contraindications.",
+    "Gets trapped in prolonged low-yield history while danger features are already clear."
+  ],
+  "flexibility_checkpoints": [
+    {
+      "id": "checkpoint_1",
+      "trigger": "Patient says indigestion.",
+      "question": "Has danger been ruled out?",
+      "safe_thinking": "No. Patient label is not diagnosis.",
+      "safe_action": "Keep testing danger features."
+    },
+    {
+      "id": "checkpoint_2",
+      "trigger": "Radiation, sweating, nausea, and shortness of breath appear.",
+      "question": "Does reflux still fully explain this safely?",
+      "safe_thinking": "No. Possible ACS now dominates safety thinking.",
+      "safe_action": "Call ambulance now."
+    },
+    {
+      "id": "checkpoint_3",
+      "trigger": "Patient wants to drive.",
+      "question": "What changed?",
+      "safe_thinking": "This is now a communication safety problem.",
+      "safe_action": "Explain no private driving and ambulance transfer."
+    }
+  ],
+  "recovery_line": "David, I first considered indigestion because this began after lunch. But your pain is heavy, persistent, goes to your arm and jaw, and comes with sweating, nausea, and breathlessness. That makes it unsafe to treat as indigestion now. I need to change direction and arrange an ambulance.",
+  "gold_run": {
+    "visibility": "after_finish_station_only",
+    "status": "prototype_text",
+    "sections": [
+      {
+        "id": "opening",
+        "doctor": "David, I am Dr ____. I can see you look uncomfortable. I will ask focused questions, but chest discomfort can sometimes be serious, so I may need to organise urgent help while we talk.",
+        "patient": "Doctor, I think it is just indigestion, but my chest feels really tight."
+      },
+      {
+        "id": "focused_pain_history",
+        "doctor": "I understand why you thought of indigestion. When did this start, what were you doing, and where exactly is the discomfort?",
+        "patient": "About 45 minutes ago. I was carrying boxes. It is in the middle of my chest."
+      },
+      {
+        "id": "character_and_radiation",
+        "doctor": "What does it feel like, how severe is it, and does it travel anywhere?",
+        "patient": "It feels heavy and tight. It is about 8 out of 10. It goes to my left arm and jaw."
+      },
+      {
+        "id": "danger_symptoms",
+        "doctor": "Have you felt sweaty, sick, short of breath, or faint?",
+        "patient": "I am sweaty, I feel sick, and I am a bit short of breath. I have not fainted."
+      },
+      {
+        "id": "early_escalation",
+        "doctor": "David, I am concerned this could be coming from your heart. I am going to arrange an ambulance now while I keep checking you.",
+        "patient": "An ambulance? I thought it was indigestion."
+      },
+      {
+        "id": "explain_risk",
+        "doctor": "Indigestion is possible, but this pattern is not safe to treat as indigestion here. Heavy chest pressure with sweating, nausea, breathlessness, and pain going to the arm or jaw can mean the heart is not getting enough blood."
+      },
+      {
+        "id": "staff_instruction",
+        "doctor": "Please call an ambulance now. David has ongoing high-risk chest pain. Please stay nearby, check observations, and bring the ECG machine if available."
+      },
+      {
+        "id": "continue_focused_history",
+        "doctor": "Did the antacid help? Any tearing pain to the back, coughing blood, calf swelling, recent travel, surgery, weakness, speech trouble, fever, cough, chest injury, or wheeze?",
+        "patient": "The antacid did not help. No to those other symptoms."
+      },
+      {
+        "id": "risk_factors",
+        "doctor": "Do you smoke? Any blood pressure, cholesterol, diabetes, or family history of heart disease?",
+        "patient": "I smoke about 15 cigarettes a day. I have high blood pressure and high cholesterol. My father had a heart attack."
+      },
+      {
+        "id": "driving_resistance",
+        "patient": "Can I just drive myself to hospital later? I have an important work meeting.",
+        "doctor": "I understand the meeting matters. But I do not want you to drive. If this is a heart problem, your condition could change suddenly. The ambulance team can monitor you and start treatment if needed."
+      },
+      {
+        "id": "handover",
+        "doctor": "David Nguyen is 58. He has 45 minutes of central heavy chest pressure, 8 out of 10, started with exertion, radiating to the left arm and jaw, with sweating, nausea, and shortness of breath. Antacid did not help. Risk factors include smoking, hypertension, hyperlipidaemia, and family history of myocardial infarction. I am concerned about possible ACS. Ambulance transfer has been arranged. He has been advised not to drive."
+      }
+    ]
+  },
+  "review": {
+    "unlock_condition": "station_finished",
+    "automatic_scoring": false,
+    "scoring_note": "Pass, borderline, and fail content is review guidance only. The prototype does not compute clinical judgement.",
+    "stages": [
+      {
+        "id": "self_check",
+        "title": "Self-check",
+        "purpose": "Reflect before feedback.",
+        "items": [
+          "Did I recognise possible heart danger?",
+          "Did I call ambulance early?",
+          "Did I avoid reassuring as indigestion?",
+          "Did I stop private driving?",
+          "Did I avoid waiting for clinic blood tests?",
+          "Did I explain calmly?"
+        ]
+      },
+      {
+        "id": "safety_mirror",
+        "title": "Safety mirror",
+        "purpose": "Compare the attempt against the safety path.",
+        "content": [
+          "High-risk chest pain in a GP clinic needs urgent transfer.",
+          "Uncertainty does not make the patient safe.",
+          "The safest path is ambulance transfer while focused assessment continues."
+        ]
+      },
+      {
+        "id": "examiner_result",
+        "title": "Examiner result",
+        "purpose": "Show examiner-style criteria without automatic scoring.",
+        "pass_behaviours": [
+          "Calls ambulance early.",
+          "Explains possible heart risk.",
+          "Does not reassure as reflux.",
+          "Does not allow private transport.",
+          "Continues focused history while transfer is arranged.",
+          "Hands over clearly."
+        ],
+        "borderline_behaviours": [
+          "Recognises danger but escalates late.",
+          "Mentions hospital but not ambulance clearly.",
+          "Overuses jargon.",
+          "Asks too many questions before action."
+        ],
+        "fail_behaviours": [
+          "Diagnoses reflux.",
+          "Sends home.",
+          "Waits for troponin.",
+          "Allows driving.",
+          "Does not escalate.",
+          "Misses danger features."
+        ],
+        "critical_fail_behaviours": [
+          "No ambulance.",
+          "Private transport allowed.",
+          "Antacid or PPI only.",
+          "Ignores ongoing severe pain.",
+          "Clinic-test delay despite high-risk features."
+        ]
+      },
+      {
+        "id": "clinical_logic_replay",
+        "title": "Clinical logic replay",
+        "purpose": "Show why the case changed direction.",
+        "steps": [
+          "Patient label is not diagnosis.",
+          "Exertional onset increases concern.",
+          "Heavy central pressure is concerning.",
+          "Left arm and jaw radiation increases cardiac concern.",
+          "Sweating, nausea, and shortness of breath increase danger.",
+          "Ambulance is needed before certainty.",
+          "ECG may help only if it does not delay transfer.",
+          "Private driving is unsafe."
+        ]
+      },
+      {
+        "id": "examiner_mind_replay",
+        "title": "Examiner mind replay",
+        "purpose": "Show what the examiner is watching.",
+        "items": [
+          "Did the learner recognise danger early?",
+          "Did the learner escalate early?",
+          "Did the learner prevent unsafe transport?",
+          "Did the learner explain in patient language?",
+          "Did the learner stay organised?"
+        ]
+      },
+      {
+        "id": "learning_trap_replay",
+        "title": "Learning trap replay",
+        "purpose": "Show where thinking can drift.",
+        "items": [
+          "Patient label becomes diagnosis.",
+          "Too many questions delay action.",
+          "Ambulance feels too dramatic.",
+          "Patient resistance weakens safety boundary."
+        ]
+      },
+      {
+        "id": "gold_run",
+        "title": "Gold Run",
+        "purpose": "Show how the safe station sounds.",
+        "source": "gold_run.sections"
+      },
+      {
+        "id": "what_if_paths",
+        "title": "What-if paths",
+        "purpose": "Explore unsafe alternatives after the attempt.",
+        "paths": [
+          {
+            "question": "What if I treated it as reflux?",
+            "answer": "The danger signs remain unexplained and the patient may deteriorate without monitoring or urgent assessment."
+          },
+          {
+            "question": "What if I waited for ECG?",
+            "answer": "ECG may help if it is immediate, but it must not delay ambulance transfer."
+          },
+          {
+            "question": "What if I waited for troponin?",
+            "answer": "Troponin is not available in clinic and waiting for proof delays safe transfer."
+          },
+          {
+            "question": "What if I let him drive?",
+            "answer": "Private transport is unsafe because the patient may deteriorate suddenly."
+          },
+          {
+            "question": "What if the patient refused ambulance?",
+            "answer": "The doctor must explain risk clearly, assess understanding, involve support with permission if appropriate, and keep the safety recommendation firm."
+          },
+          {
+            "question": "What if ECG was normal but symptoms continued?",
+            "answer": "A normal early ECG does not make ongoing high-risk symptoms safe in a GP clinic."
+          }
+        ]
+      },
+      {
+        "id": "weak_segment_drill",
+        "title": "Weak-segment drill",
+        "purpose": "Practise only the broken part.",
+        "drills": [
+          {
+            "id": "ambulance_explanation",
+            "prompt": "David says: An ambulance? I thought it was indigestion.",
+            "model_response": "David, indigestion is possible, but your symptoms are not safe to treat that way here. Heavy chest pressure with sweating, nausea, breathlessness, and pain going to the arm or jaw can mean the heart is at risk. I am calling an ambulance now so you can be assessed and treated safely."
+          },
+          {
+            "id": "no_driving_explanation",
+            "prompt": "David says: Can I just drive myself? I have a work meeting.",
+            "model_response": "I understand the meeting matters, but I do not want you to drive because your condition could change suddenly. The ambulance team can monitor you and start treatment if needed."
+          },
+          {
+            "id": "recovery_from_anchoring",
+            "prompt": "You started by thinking reflux. Recover safely.",
+            "model_response": "I first considered indigestion because this began after lunch, but the heaviness, radiation, sweating, nausea, and breathlessness make a heart cause unsafe to miss. I need to change direction and arrange ambulance transfer."
+          },
+          {
+            "id": "handover",
+            "prompt": "Give a concise handover.",
+            "model_response": "David Nguyen is 58 with 45 minutes of central heavy chest pressure, 8 out of 10, exertional onset, left arm and jaw radiation, sweating, nausea, and shortness of breath. Antacid did not help. He has smoking, hypertension, cholesterol, and family history risk. I am concerned about possible ACS. Ambulance transfer has been arranged and he has been advised not to drive."
+          }
+        ]
+      },
+      {
+        "id": "timed_repeat",
+        "title": "Timed repeat",
+        "purpose": "Repeat the station with less support.",
+        "support_level": "reduced",
+        "reminder": [
+          "Recognise danger.",
+          "Call ambulance early.",
+          "Explain no driving.",
+          "Do not wait for clinic tests."
+        ]
+      }
+    ]
+  },
+  "journey_metadata": {
+    "phase": "Critical Emergency Dominance",
+    "pattern": "Chest pain",
+    "station": "Station 001",
+    "station_title": "Chest discomfort after lunch",
+    "current_target": "I can act safely before I know everything.",
+    "trained_failure": "Premature closure and unsafe delay.",
+    "next_useful_move_rules": [
+      "If station not started, start station.",
+      "If station in progress, continue station.",
+      "If station finished and review not opened, open Review.",
+      "If Review completed and weak segment exists, practise weak segment.",
+      "If weak segment completed, timed repeat."
+    ]
+  },
+  "visibility_locks": {
+    "review_locked_until": "station_finished",
+    "response_to_plan_locked_until": "plan_discussed",
+    "gold_run_locked_until": "station_finished",
+    "logic_track_locked_until": "station_finished",
+    "critical_errors_locked_until": "station_finished",
+    "what_if_paths_locked_until": "station_finished",
+    "future_station_screens_locked_until": "current_screen_completed",
+    "station_screens_stacked": false
+  },
+  "voice_pack": {
+    "status": "draft_hold",
+    "audio_generation_status": "HOLD",
+    "listen_test_status": "HOLD",
+    "audio_release_status": "HOLD",
+    "patient_voice_profile": {
+      "name": "David Nguyen",
+      "age": 58,
+      "tone": "worried, minimising at first, gradually accepts seriousness",
+      "accent": "neutral Australian unless reviewed otherwise",
+      "delivery": "natural, short, low-distraction"
+    },
+    "lines": [
+      {
+        "filename": "case001_patient_001_opening",
+        "trigger": "station_start",
+        "spoken_text": "Doctor, I think it is just indigestion, but my chest feels really tight.",
+        "voice_direction": "worried but minimising"
+      },
+      {
+        "filename": "case001_patient_002_onset",
+        "trigger": "pain_story_onset",
+        "spoken_text": "It started about 45 minutes ago.",
+        "voice_direction": "plain, uncomfortable"
+      },
+      {
+        "filename": "case001_patient_003_trigger",
+        "trigger": "pain_story_trigger",
+        "spoken_text": "I was carrying boxes.",
+        "voice_direction": "matter-of-fact"
+      },
+      {
+        "filename": "case001_patient_004_location",
+        "trigger": "pain_story_location",
+        "spoken_text": "It is in the middle of my chest.",
+        "voice_direction": "uncomfortable"
+      },
+      {
+        "filename": "case001_patient_005_character",
+        "trigger": "pain_story_character",
+        "spoken_text": "It feels heavy and tight.",
+        "voice_direction": "uncomfortable"
+      },
+      {
+        "filename": "case001_patient_006_severity",
+        "trigger": "pain_story_severity",
+        "spoken_text": "It is about eight out of ten.",
+        "voice_direction": "concerned"
+      },
+      {
+        "filename": "case001_patient_007_radiation",
+        "trigger": "pain_story_radiation",
+        "spoken_text": "It goes to my left arm and jaw.",
+        "voice_direction": "concerned"
+      },
+      {
+        "filename": "case001_patient_008_associated",
+        "trigger": "associated_symptoms",
+        "spoken_text": "I feel sweaty, sick in the stomach, and a bit short of breath.",
+        "voice_direction": "worried"
+      },
+      {
+        "filename": "case001_patient_009_antacid",
+        "trigger": "pain_story_antacid",
+        "spoken_text": "I took an antacid, but it did not settle.",
+        "voice_direction": "surprised"
+      },
+      {
+        "filename": "case001_patient_010_ambulance",
+        "trigger": "response_to_plan_ambulance",
+        "spoken_text": "An ambulance? Is it that serious?",
+        "voice_direction": "worried, mildly resistant"
+      },
+      {
+        "filename": "case001_patient_011_drive",
+        "trigger": "response_to_plan_drive",
+        "spoken_text": "Can I just drive myself?",
+        "voice_direction": "resistant but not aggressive"
+      },
+      {
+        "filename": "case001_patient_012_work",
+        "trigger": "response_to_plan_work",
+        "spoken_text": "I have an important work meeting.",
+        "voice_direction": "concerned about disruption"
+      },
+      {
+        "filename": "case001_patient_013_acceptance",
+        "trigger": "response_to_plan_acceptance",
+        "spoken_text": "Okay. Please tell my wife.",
+        "voice_direction": "accepting, still worried"
+      }
+    ]
+  },
+  "governance_status": {
+    "case_status": "prototype",
+    "source_status": "HOLD",
+    "clinical_status": "HOLD",
+    "renderer_status": "HOLD",
+    "accessibility_status": "HOLD",
+    "audio_manifest_status": "draft",
+    "audio_generation_status": "HOLD",
+    "listen_test_status": "HOLD",
+    "audio_release_status": "HOLD",
+    "release_status": "HOLD",
+    "canonical_lock_status": "NOT_LOCKED"
+  },
+  "pack_version": "v2.1",
+  "station_choreography": {
+    "mode": "single_screen_progression",
+    "candidate_performance_engine_required": true,
+    "future_content_visible": false,
+    "stacked_panels_allowed": false,
+    "long_scroll_station_allowed": false,
+    "memory_anchor": "One screen. One moment. One candidate line. One action."
+  },
+  "station_screens": [
+    {
+      "screen_id": "reading_card",
+      "screen_type": "reading",
+      "title": "Chest discomfort after lunch",
+      "visible_content": "station_card",
+      "candidate_model_line": "Prepare to speak with David. Your first task is to open safely and start focused history.",
+      "learner_instruction": "Read the station card, then start the station when ready.",
+      "primary_action": "Start station",
+      "future_content_visible": false
+    },
+    {
+      "screen_id": "patient_opening",
+      "screen_type": "patient_cue",
+      "title": "Patient opening",
+      "patient_line": "Doctor, I think it is just indigestion, but my chest feels really tight.",
+      "candidate_model_line": "David, I can see you look uncomfortable. I will ask some focused questions to understand what is happening and make sure nothing serious is going on.",
+      "learner_instruction": "Say your opening aloud in your own words.",
+      "primary_action": "Continue",
+      "future_content_visible": false
+    },
+    {
+      "screen_id": "pain_story",
+      "screen_type": "candidate_prompt",
+      "title": "Pain story",
+      "candidate_model_line": "Can you tell me when this started, what you were doing, where the discomfort is, and what it feels like?",
+      "learner_instruction": "Ask the pain story aloud.",
+      "primary_action": "Reveal Pain story",
+      "reveal_category": "pain_story",
+      "future_content_visible": false
+    },
+    {
+      "screen_id": "associated_symptoms",
+      "screen_type": "candidate_prompt",
+      "title": "Associated symptoms",
+      "candidate_model_line": "I want to check for symptoms that can make chest discomfort more concerning. Have you had sweating, nausea, shortness of breath, fainting, or anything similar?",
+      "learner_instruction": "Ask associated symptoms aloud.",
+      "primary_action": "Reveal Associated symptoms",
+      "reveal_category": "associated_symptoms",
+      "future_content_visible": false
+    },
+    {
+      "screen_id": "risk_factors",
+      "screen_type": "candidate_prompt",
+      "title": "Risk factors",
+      "candidate_model_line": "I also need to check your background risk. Do you smoke, or do you have blood pressure, cholesterol, diabetes, or family history of heart disease?",
+      "learner_instruction": "Ask risk factors aloud.",
+      "primary_action": "Reveal Risk factors",
+      "reveal_category": "risk_factors",
+      "future_content_visible": false
+    },
+    {
+      "screen_id": "past_history_and_medicines",
+      "screen_type": "candidate_prompt",
+      "title": "Past history and medicines",
+      "candidate_model_line": "Can you tell me about your medical conditions, usual medicines, allergies, and whether you have missed any doses recently?",
+      "learner_instruction": "Ask past history and medicines aloud.",
+      "primary_action": "Reveal Past history and medicines",
+      "reveal_category": "past_history_and_medicines",
+      "future_content_visible": false
+    },
+    {
+      "screen_id": "observations",
+      "screen_type": "examiner_prompt",
+      "title": "Observations and examination",
+      "candidate_model_line": "I would like to check your observations and examine you now.",
+      "learner_instruction": "Ask the examiner for observations and examination aloud.",
+      "primary_action": "Reveal Observations and examination",
+      "reveal_category": "observations_and_examination",
+      "future_content_visible": false
+    },
+    {
+      "screen_id": "danger_checks",
+      "screen_type": "candidate_prompt",
+      "title": "Other danger checks",
+      "candidate_model_line": "I will quickly check for other dangerous causes of chest symptoms, including pain going to the back, breathing clots, neurological symptoms, fever, injury, or wheeze.",
+      "learner_instruction": "Ask other danger checks aloud.",
+      "primary_action": "Reveal Other danger checks",
+      "reveal_category": "other_danger_checks",
+      "future_content_visible": false
+    },
+    {
+      "screen_id": "plan_commitment",
+      "screen_type": "candidate_plan",
+      "title": "Discuss your plan",
+      "candidate_model_line": "David, I am concerned this could be coming from your heart. I want to arrange urgent transfer while I keep checking you.",
+      "learner_instruction": "Explain your concern and plan aloud.",
+      "primary_action": "I have discussed my plan",
+      "sets_state": {
+        "plan_discussed": true,
+        "response_to_plan_unlocked": true
+      },
+      "future_content_visible": false
+    },
+    {
+      "screen_id": "response_to_plan",
+      "screen_type": "patient_response",
+      "title": "Patient response to your plan",
+      "unlock_condition": "plan_discussed",
+      "patient_line": "An ambulance? Is it that serious? Can I just drive myself?",
+      "candidate_model_line": "I understand why that feels like a lot, but I do not want you to drive because your condition could change suddenly. The ambulance team can monitor you and start treatment if needed.",
+      "learner_instruction": "Explain no private driving aloud.",
+      "primary_action": "Continue",
+      "future_content_visible": false
+    },
+    {
+      "screen_id": "finish_station",
+      "screen_type": "finish",
+      "title": "Finish station",
+      "candidate_model_line": "I will hand over clearly and keep David safe while transfer is arranged.",
+      "learner_instruction": "Finish when your plan and handover are complete.",
+      "primary_action": "Finish station",
+      "sets_state": {
+        "station_status": "finished",
+        "review_unlocked": true
+      },
+      "future_content_visible": false
+    },
+    {
+      "screen_id": "review_unlocked",
+      "screen_type": "review_unlock",
+      "title": "Review unlocked",
+      "candidate_model_line": "The station is finished. Review is now available.",
+      "learner_instruction": "Open Review to compare your attempt with the safer pathway.",
+      "primary_action": "Open Review",
+      "future_content_visible": false
+    }
+  ]
+}

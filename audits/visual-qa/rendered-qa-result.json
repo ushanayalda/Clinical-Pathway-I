@@ -1,0 +1,501 @@
+{
+  "generated_at": "2026-07-10T01:26:12.124Z",
+  "checks": {
+    "homeFirstTimePrimaryOpenLibrary": true,
+    "reviewLockedBeforeFinish": true,
+    "libraryPhasePatternStation": true,
+    "purposeSelectorShowsModesAndHolds": true,
+    "stationHasNoGenericTopNav": true,
+    "stationHasProgressRail": true,
+    "stationActionCardsNotAccordions": true,
+    "examinerFindingsCard": true,
+    "responseToPlanGated": true,
+    "responseToPlanAfterUnlock": true,
+    "reviewStartsWithRecall": true,
+    "reviewOneStagePerScreen": true,
+    "heldMasteryStagesMarked": true,
+    "journeyPathwayColumns": true,
+    "phoneViewsCaptured": true
+  },
+  "passed": true,
+  "screenshots": [
+    {
+      "name": "home-first-time",
+      "file": "C:\\Users\\61472\\Documents\\Clinical Journey\\audits\\visual-qa\\screenshots\\home-first-time.png"
+    },
+    {
+      "name": "review-locked-before-finish",
+      "file": "C:\\Users\\61472\\Documents\\Clinical Journey\\audits\\visual-qa\\screenshots\\review-locked-before-finish.png"
+    },
+    {
+      "name": "library-phase-pattern-station",
+      "file": "C:\\Users\\61472\\Documents\\Clinical Journey\\audits\\visual-qa\\screenshots\\library-phase-pattern-station.png"
+    },
+    {
+      "name": "station-purpose-selector",
+      "file": "C:\\Users\\61472\\Documents\\Clinical Journey\\audits\\visual-qa\\screenshots\\station-purpose-selector.png"
+    },
+    {
+      "name": "station-reading",
+      "file": "C:\\Users\\61472\\Documents\\Clinical Journey\\audits\\visual-qa\\screenshots\\station-reading.png"
+    },
+    {
+      "name": "home-returning",
+      "file": "C:\\Users\\61472\\Documents\\Clinical Journey\\audits\\visual-qa\\screenshots\\home-returning.png"
+    },
+    {
+      "name": "station-patient-opening",
+      "file": "C:\\Users\\61472\\Documents\\Clinical Journey\\audits\\visual-qa\\screenshots\\station-patient-opening.png"
+    },
+    {
+      "name": "station-ask-reveal",
+      "file": "C:\\Users\\61472\\Documents\\Clinical Journey\\audits\\visual-qa\\screenshots\\station-ask-reveal.png"
+    },
+    {
+      "name": "station-examiner-findings",
+      "file": "C:\\Users\\61472\\Documents\\Clinical Journey\\audits\\visual-qa\\screenshots\\station-examiner-findings.png"
+    },
+    {
+      "name": "station-plan-gate-before-unlock",
+      "file": "C:\\Users\\61472\\Documents\\Clinical Journey\\audits\\visual-qa\\screenshots\\station-plan-gate-before-unlock.png"
+    },
+    {
+      "name": "station-response-to-plan-after-unlock",
+      "file": "C:\\Users\\61472\\Documents\\Clinical Journey\\audits\\visual-qa\\screenshots\\station-response-to-plan-after-unlock.png"
+    },
+    {
+      "name": "station-finish-confirmation",
+      "file": "C:\\Users\\61472\\Documents\\Clinical Journey\\audits\\visual-qa\\screenshots\\station-finish-confirmation.png"
+    },
+    {
+      "name": "station-locked-attempt",
+      "file": "C:\\Users\\61472\\Documents\\Clinical Journey\\audits\\visual-qa\\screenshots\\station-locked-attempt.png"
+    },
+    {
+      "name": "review-recall-attempt",
+      "file": "C:\\Users\\61472\\Documents\\Clinical Journey\\audits\\visual-qa\\screenshots\\review-recall-attempt.png"
+    },
+    {
+      "name": "review-self-check",
+      "file": "C:\\Users\\61472\\Documents\\Clinical Journey\\audits\\visual-qa\\screenshots\\review-self-check.png"
+    },
+    {
+      "name": "review-safety-mirror",
+      "file": "C:\\Users\\61472\\Documents\\Clinical Journey\\audits\\visual-qa\\screenshots\\review-safety-mirror.png"
+    },
+    {
+      "name": "review-what-changed",
+      "file": "C:\\Users\\61472\\Documents\\Clinical Journey\\audits\\visual-qa\\screenshots\\review-what-changed.png"
+    },
+    {
+      "name": "review-safe-version",
+      "file": "C:\\Users\\61472\\Documents\\Clinical Journey\\audits\\visual-qa\\screenshots\\review-safe-version.png"
+    },
+    {
+      "name": "review-why-this-works-hold",
+      "file": "C:\\Users\\61472\\Documents\\Clinical Journey\\audits\\visual-qa\\screenshots\\review-why-this-works-hold.png"
+    },
+    {
+      "name": "review-thinking-traps",
+      "file": "C:\\Users\\61472\\Documents\\Clinical Journey\\audits\\visual-qa\\screenshots\\review-thinking-traps.png"
+    },
+    {
+      "name": "review-change-direction-hold",
+      "file": "C:\\Users\\61472\\Documents\\Clinical Journey\\audits\\visual-qa\\screenshots\\review-change-direction-hold.png"
+    },
+    {
+      "name": "review-what-if-paths",
+      "file": "C:\\Users\\61472\\Documents\\Clinical Journey\\audits\\visual-qa\\screenshots\\review-what-if-paths.png"
+    },
+    {
+      "name": "review-retry-decision",
+      "file": "C:\\Users\\61472\\Documents\\Clinical Journey\\audits\\visual-qa\\screenshots\\review-retry-decision.png"
+    },
+    {
+      "name": "journey-map",
+      "file": "C:\\Users\\61472\\Documents\\Clinical Journey\\audits\\visual-qa\\screenshots\\journey-map.png"
+    },
+    {
+      "name": "phone-home",
+      "file": "C:\\Users\\61472\\Documents\\Clinical Journey\\audits\\visual-qa\\screenshots\\phone-home.png"
+    },
+    {
+      "name": "phone-station",
+      "file": "C:\\Users\\61472\\Documents\\Clinical Journey\\audits\\visual-qa\\screenshots\\phone-station.png"
+    },
+    {
+      "name": "phone-review",
+      "file": "C:\\Users\\61472\\Documents\\Clinical Journey\\audits\\visual-qa\\screenshots\\phone-review.png"
+    },
+    {
+      "name": "phone-journey",
+      "file": "C:\\Users\\61472\\Documents\\Clinical Journey\\audits\\visual-qa\\screenshots\\phone-journey.png"
+    }
+  ],
+  "observations": [
+    {
+      "name": "home-first-time",
+      "hash": "#home",
+      "viewportWidth": 1280,
+      "viewportHeight": 900,
+      "bodyHeight": 900,
+      "actionCards": 0,
+      "responseCards": 0,
+      "reviewStageCards": 0,
+      "journeyColumns": 0,
+      "libraryColumns": 0,
+      "purposeCards": 0
+    },
+    {
+      "name": "review-locked-before-finish",
+      "hash": "#review",
+      "viewportWidth": 1280,
+      "viewportHeight": 900,
+      "bodyHeight": 900,
+      "actionCards": 0,
+      "responseCards": 0,
+      "reviewStageCards": 0,
+      "journeyColumns": 0,
+      "libraryColumns": 0,
+      "purposeCards": 0
+    },
+    {
+      "name": "library-phase-pattern-station",
+      "hash": "#library",
+      "viewportWidth": 1280,
+      "viewportHeight": 900,
+      "bodyHeight": 900,
+      "actionCards": 0,
+      "responseCards": 0,
+      "reviewStageCards": 0,
+      "journeyColumns": 0,
+      "libraryColumns": 3,
+      "purposeCards": 3
+    },
+    {
+      "name": "station-purpose-selector",
+      "hash": "#library",
+      "viewportWidth": 1280,
+      "viewportHeight": 900,
+      "bodyHeight": 900,
+      "actionCards": 0,
+      "responseCards": 0,
+      "reviewStageCards": 0,
+      "journeyColumns": 0,
+      "libraryColumns": 3,
+      "purposeCards": 3
+    },
+    {
+      "name": "station-reading",
+      "hash": "#station",
+      "viewportWidth": 1280,
+      "viewportHeight": 900,
+      "bodyHeight": 1000,
+      "actionCards": 0,
+      "responseCards": 0,
+      "reviewStageCards": 0,
+      "journeyColumns": 0,
+      "libraryColumns": 0,
+      "purposeCards": 0
+    },
+    {
+      "name": "home-returning",
+      "hash": "#home",
+      "viewportWidth": 1280,
+      "viewportHeight": 900,
+      "bodyHeight": 900,
+      "actionCards": 0,
+      "responseCards": 0,
+      "reviewStageCards": 0,
+      "journeyColumns": 0,
+      "libraryColumns": 0,
+      "purposeCards": 0
+    },
+    {
+      "name": "station-patient-opening",
+      "hash": "#station",
+      "viewportWidth": 1280,
+      "viewportHeight": 900,
+      "bodyHeight": 1000,
+      "actionCards": 0,
+      "responseCards": 0,
+      "reviewStageCards": 0,
+      "journeyColumns": 0,
+      "libraryColumns": 0,
+      "purposeCards": 0
+    },
+    {
+      "name": "station-ask-reveal",
+      "hash": "#station",
+      "viewportWidth": 1280,
+      "viewportHeight": 900,
+      "bodyHeight": 1371,
+      "actionCards": 6,
+      "responseCards": 2,
+      "reviewStageCards": 0,
+      "journeyColumns": 0,
+      "libraryColumns": 0,
+      "purposeCards": 0
+    },
+    {
+      "name": "station-examiner-findings",
+      "hash": "#station",
+      "viewportWidth": 1280,
+      "viewportHeight": 900,
+      "bodyHeight": 1077,
+      "actionCards": 1,
+      "responseCards": 1,
+      "reviewStageCards": 0,
+      "journeyColumns": 0,
+      "libraryColumns": 0,
+      "purposeCards": 0
+    },
+    {
+      "name": "station-plan-gate-before-unlock",
+      "hash": "#station",
+      "viewportWidth": 1280,
+      "viewportHeight": 900,
+      "bodyHeight": 1000,
+      "actionCards": 0,
+      "responseCards": 0,
+      "reviewStageCards": 0,
+      "journeyColumns": 0,
+      "libraryColumns": 0,
+      "purposeCards": 0
+    },
+    {
+      "name": "station-response-to-plan-after-unlock",
+      "hash": "#station",
+      "viewportWidth": 1280,
+      "viewportHeight": 900,
+      "bodyHeight": 1000,
+      "actionCards": 0,
+      "responseCards": 1,
+      "reviewStageCards": 0,
+      "journeyColumns": 0,
+      "libraryColumns": 0,
+      "purposeCards": 0
+    },
+    {
+      "name": "station-finish-confirmation",
+      "hash": "#station",
+      "viewportWidth": 1280,
+      "viewportHeight": 900,
+      "bodyHeight": 1000,
+      "actionCards": 0,
+      "responseCards": 0,
+      "reviewStageCards": 0,
+      "journeyColumns": 0,
+      "libraryColumns": 0,
+      "purposeCards": 0
+    },
+    {
+      "name": "station-locked-attempt",
+      "hash": "#station",
+      "viewportWidth": 1280,
+      "viewportHeight": 900,
+      "bodyHeight": 1000,
+      "actionCards": 0,
+      "responseCards": 0,
+      "reviewStageCards": 0,
+      "journeyColumns": 0,
+      "libraryColumns": 0,
+      "purposeCards": 0
+    },
+    {
+      "name": "review-recall-attempt",
+      "hash": "#review",
+      "viewportWidth": 1280,
+      "viewportHeight": 900,
+      "bodyHeight": 900,
+      "actionCards": 0,
+      "responseCards": 0,
+      "reviewStageCards": 1,
+      "journeyColumns": 0,
+      "libraryColumns": 0,
+      "purposeCards": 0
+    },
+    {
+      "name": "review-self-check",
+      "hash": "#review",
+      "viewportWidth": 1280,
+      "viewportHeight": 900,
+      "bodyHeight": 1821,
+      "actionCards": 0,
+      "responseCards": 0,
+      "reviewStageCards": 1,
+      "journeyColumns": 0,
+      "libraryColumns": 0,
+      "purposeCards": 0
+    },
+    {
+      "name": "review-safety-mirror",
+      "hash": "#review",
+      "viewportWidth": 1280,
+      "viewportHeight": 900,
+      "bodyHeight": 900,
+      "actionCards": 0,
+      "responseCards": 0,
+      "reviewStageCards": 1,
+      "journeyColumns": 0,
+      "libraryColumns": 0,
+      "purposeCards": 0
+    },
+    {
+      "name": "review-what-changed",
+      "hash": "#review",
+      "viewportWidth": 1280,
+      "viewportHeight": 900,
+      "bodyHeight": 900,
+      "actionCards": 0,
+      "responseCards": 0,
+      "reviewStageCards": 1,
+      "journeyColumns": 0,
+      "libraryColumns": 0,
+      "purposeCards": 0
+    },
+    {
+      "name": "review-safe-version",
+      "hash": "#review",
+      "viewportWidth": 1280,
+      "viewportHeight": 900,
+      "bodyHeight": 951,
+      "actionCards": 0,
+      "responseCards": 0,
+      "reviewStageCards": 1,
+      "journeyColumns": 0,
+      "libraryColumns": 0,
+      "purposeCards": 0
+    },
+    {
+      "name": "review-why-this-works-hold",
+      "hash": "#review",
+      "viewportWidth": 1280,
+      "viewportHeight": 900,
+      "bodyHeight": 900,
+      "actionCards": 0,
+      "responseCards": 0,
+      "reviewStageCards": 1,
+      "journeyColumns": 0,
+      "libraryColumns": 0,
+      "purposeCards": 0
+    },
+    {
+      "name": "review-thinking-traps",
+      "hash": "#review",
+      "viewportWidth": 1280,
+      "viewportHeight": 900,
+      "bodyHeight": 900,
+      "actionCards": 0,
+      "responseCards": 0,
+      "reviewStageCards": 1,
+      "journeyColumns": 0,
+      "libraryColumns": 0,
+      "purposeCards": 0
+    },
+    {
+      "name": "review-change-direction-hold",
+      "hash": "#review",
+      "viewportWidth": 1280,
+      "viewportHeight": 900,
+      "bodyHeight": 900,
+      "actionCards": 0,
+      "responseCards": 0,
+      "reviewStageCards": 1,
+      "journeyColumns": 0,
+      "libraryColumns": 0,
+      "purposeCards": 0
+    },
+    {
+      "name": "review-what-if-paths",
+      "hash": "#review",
+      "viewportWidth": 1280,
+      "viewportHeight": 900,
+      "bodyHeight": 900,
+      "actionCards": 0,
+      "responseCards": 0,
+      "reviewStageCards": 1,
+      "journeyColumns": 0,
+      "libraryColumns": 0,
+      "purposeCards": 0
+    },
+    {
+      "name": "review-retry-decision",
+      "hash": "#review",
+      "viewportWidth": 1280,
+      "viewportHeight": 900,
+      "bodyHeight": 900,
+      "actionCards": 0,
+      "responseCards": 0,
+      "reviewStageCards": 1,
+      "journeyColumns": 0,
+      "libraryColumns": 0,
+      "purposeCards": 0
+    },
+    {
+      "name": "journey-map",
+      "hash": "#journey",
+      "viewportWidth": 1280,
+      "viewportHeight": 900,
+      "bodyHeight": 1368,
+      "actionCards": 0,
+      "responseCards": 0,
+      "reviewStageCards": 0,
+      "journeyColumns": 3,
+      "libraryColumns": 0,
+      "purposeCards": 0
+    },
+    {
+      "name": "phone-home",
+      "hash": "#home",
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "bodyHeight": 1303,
+      "actionCards": 0,
+      "responseCards": 0,
+      "reviewStageCards": 0,
+      "journeyColumns": 0,
+      "libraryColumns": 0,
+      "purposeCards": 0
+    },
+    {
+      "name": "phone-station",
+      "hash": "#station",
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "bodyHeight": 2340,
+      "actionCards": 6,
+      "responseCards": 1,
+      "reviewStageCards": 0,
+      "journeyColumns": 0,
+      "libraryColumns": 0,
+      "purposeCards": 0
+    },
+    {
+      "name": "phone-review",
+      "hash": "#review",
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "bodyHeight": 2038,
+      "actionCards": 0,
+      "responseCards": 0,
+      "reviewStageCards": 1,
+      "journeyColumns": 0,
+      "libraryColumns": 0,
+      "purposeCards": 0
+    },
+    {
+      "name": "phone-journey",
+      "hash": "#journey",
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "bodyHeight": 2337,
+      "actionCards": 0,
+      "responseCards": 0,
+      "reviewStageCards": 0,
+      "journeyColumns": 3,
+      "libraryColumns": 0,
+      "purposeCards": 0
+    }
+  ]
+}
